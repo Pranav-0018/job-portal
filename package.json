@@ -1,0 +1,14 @@
+{
+  "name": "job-portal-management-system",
+  "version": "1.0.0",
+  "description": "Job Portal Management System backend with SQLite & Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node verify.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  }
+}

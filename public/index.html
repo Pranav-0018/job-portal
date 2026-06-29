@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarrierHub | Job Portal Management System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="logo-icon">💼</span>
+        <h1>CareerHub</h1>
+      </div>
+      <p class="tagline">Explore and apply for premium opportunities, or manage your active submissions</p>
+    </header>
+
+    <!-- Navigation / Sub-tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('jobs-tab')">Find Jobs</button>
+      <button class="tab-btn" onclick="switchTab('applications-tab')">My Applications</button>
+      <button class="tab-btn" onclick="switchTab('post-job-tab')">Post a Job</button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <!-- TAB 1: Find Jobs -->
+      <section id="jobs-tab" class="tab-content active">
+        <!-- Search and Filter Container -->
+        <div class="search-container glass">
+          <input type="text" id="search-input" placeholder="Search by Job Title, Company, Location or Keyword..." oninput="handleSearch()">
+          <button class="search-btn" onclick="fetchJobs()">Search</button>
+        </div>
+
+        <!-- Job Cards Grid -->
+        <div id="job-listings-grid" class="job-grid">
+          <!-- Dynamically populated -->
+          <div class="loading">Loading available job listings...</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: My Applications -->
+      <section id="applications-tab" class="tab-content">
+        <div class="glass application-container">
+          <h2>Active Applications</h2>
+          <p class="section-desc">Track, view details, or delete/cancel applications for previously applied jobs.</p>
+          
+          <div id="applications-list" class="applications-list">
+            <!-- Dynamically populated -->
+            <p class="no-data">No applications submitted yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Post a Job -->
+      <section id="post-job-tab" class="tab-content">
+        <div class="glass form-container">
+          <h2>Post a New Opportunity</h2>
+          <p class="section-desc">Create a custom job listing that will instantly appear in the "Find Jobs" directory.</p>
+          
+          <form id="post-job-form" onsubmit="handlePostJob(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="job-title">Job Title *</label>
+                <input type="text" id="job-title" placeholder="e.g. Backend Developer" required>
+              </div>
+              <div class="form-group">
+                <label for="job-company">Company Name *</label>
+                <input type="text" id="job-company" placeholder="e.g. InnovateTech Corp" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="job-location">Location *</label>
+                <input type="text" id="job-location" placeholder="e.g. New York, NY (or Remote)" required>
+              </div>
+              <div class="form-group">
+                <label for="job-salary">Salary Range</label>
+                <input type="text" id="job-salary" placeholder="e.g. $90,000 - $110,000">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="job-desc">Job Description *</label>
+              <textarea id="job-desc" rows="6" placeholder="Describe the role, responsibilities, and required qualifications..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Publish Listing</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modal for Applying to a Job -->
+    <div id="apply-modal" class="modal-overlay">
+      <div class="modal-content glass">
+        <span class="close-btn" onclick="closeApplyModal()">&times;</span>
+        <h2>Apply for <span id="modal-job-title" class="highlight">Job Title</span></h2>
+        <p class="modal-company" id="modal-job-company">Company Name</p>
+        
+        <form id="apply-form" onsubmit="handleApply(event)">
+          <input type="hidden" id="apply-job-id">
+          
+          <div class="form-group">
+            <label for="applicant-name">Full Name *</label>
+            <input type="text" id="applicant-name" placeholder="John Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="applicant-email">Email Address *</label>
+            <input type="email" id="applicant-email" placeholder="john.doe@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cover-letter">Cover Letter / Note</label>
+            <textarea id="cover-letter" rows="5" placeholder="Briefly describe why you are a great fit for this position..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Application</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Alert / Toast Messages -->
+    <div id="toast" class="toast">Application Successful!</div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 CareerHub Job Portal. Part of QSkill Internship Slab 2 Task.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
